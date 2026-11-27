@@ -217,14 +217,26 @@ def generate_launch_description():
         description="Height of the overhead camera",
     )
 
+    declare_gt_rate_cmd = DeclareLaunchArgument(
+        "ground_truth_rate",
+        default_value="30.0",
+        description="Publication rate (Hz) of /odom_gt ground truth plugin",
+    )
+    gt_rate_env_cmd = SetEnvironmentVariable(
+        name="GROUND_TRUTH_UPDATE_RATE",
+        value=LaunchConfiguration("ground_truth_rate"),
+    )
+
     ld = LaunchDescription()
 
     # Add commands
+    ld.add_action(declare_camera_height_cmd)
+    ld.add_action(declare_gt_rate_cmd)
     ld.add_action(environment_variable_cmd)
+    ld.add_action(gt_rate_env_cmd)
     ld.add_action(gzserver_cmd)
     ld.add_action(gzclient_cmd)
     ld.add_action(robot_state_publisher_cmd)
-    ld.add_action(declare_camera_height_cmd)
 
     # Spawn entities using OpaqueFunction to parse camera_height
     ld.add_action(OpaqueFunction(function=spawn_entities))

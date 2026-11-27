@@ -438,6 +438,7 @@
     </plugin>      
 
     <plugin name="ground_truth_odom" filename="libground_truth_odom.so">
+      <update_rate>30</update_rate>
     </plugin>
   </model>
 </sdf>
